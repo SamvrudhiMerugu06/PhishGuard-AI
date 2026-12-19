@@ -13,18 +13,41 @@ env/
 __pycache__/
 *.py[cod]
 
-# Testing
+# Python testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Dart and Flutter generated files
+.dart_tool/
+.packages
+build/
+phishguard_flutter/
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Serverpod generated and local files
+.serverpod/
+.scloud/
+**/passwords.yaml
+**/config/passwords.yaml
 
 # IDE files
 .vscode/
 .idea/
 
-# OS files
+# Agent configuration
+.dart_skills/
+.agents/
+.claude/
+.gemini/
+.cursor/
+.codex/
+.mcp.json
+.vscode/mcp.json
+.config/
+
+# Operating system files
 .DS_Store
 Thumbs.db
-
-# Serverpod secrets
-**/passwords.yaml

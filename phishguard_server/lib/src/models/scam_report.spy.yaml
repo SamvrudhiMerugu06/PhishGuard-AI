@@ -1,0 +1,19 @@
+class: ScamReport
+table: scam_report
+fields:
+  jobId: String
+  userId: int?
+  rawMessage: String
+  senderInfo: String?
+  status: JobStatus
+  verdict: Verdict?
+  confidence: double?
+  scamType: String?
+  redFlags: List<String>?
+  explanation: String?
+  errorMessage: String?
+  createdAt: DateTime
+indexes:
+  job_id_idx:
+    fields: jobId
+    unique: true

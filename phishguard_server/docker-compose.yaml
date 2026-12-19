@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: phishguard
+      POSTGRES_PASSWORD: "kljKNvfvEt9YEBsDRGtB4WsUdTac1eYb"
+    volumes:
+      - phishguard_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: phishguard_test
+      POSTGRES_PASSWORD: "icUD_TNdrwSxRsDM0Skwxq3NO7vL4mqC"
+    volumes:
+      - phishguard_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  phishguard_data:
+  phishguard_test_data:

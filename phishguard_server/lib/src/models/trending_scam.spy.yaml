@@ -1,0 +1,11 @@
+class: TrendingScam
+table: trending_scam
+fields:
+  category: String
+  sampleText: String
+  reportCount: int
+  lastSeen: DateTime
+indexes:
+  category_idx:
+    fields: category
+    unique: true
