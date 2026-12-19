@@ -7,5 +7,5 @@ environment:
 workspace:
   - phishguard_client
   - phishguard_server
-  - phishguard_flutter
+  - phishguard_app
 
