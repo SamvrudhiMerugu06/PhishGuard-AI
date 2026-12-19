@@ -1,0 +1,7 @@
+enum: Verdict
+serialized: byName
+values:
+  - safe
+  - suspicious
+  - scam
+  - unclear

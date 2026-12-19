@@ -1,0 +1,7 @@
+enum: JobStatus
+serialized: byName
+values:
+  - pending
+  - done
+  - failed
+  - needsReview
