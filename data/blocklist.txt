@@ -1,0 +1,6 @@
+# Known-bad domains (sample). One per line.
+sbi-kyc-update.xyz
+refund-claim.top
+indiapost-redelivery.top
+bescom-bill-pay.online
+hdfc-netbanking-secure.click
