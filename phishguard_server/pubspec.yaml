@@ -32,13 +32,13 @@ serverpod:
     flutter_build:
       windows: >-
         (if exist web\app rmdir /S /Q web\app)
-        & cd /D ..\phishguard_flutter
+        & cd /D ..\phishguard_app
         & set ARGS=web --base-href /
         && (call flutter build %ARGS% || (flutter clean && call flutter build %ARGS%))
         && xcopy /E /I /Y build\web ..\phishguard_server\web\app
       posix: |
         rm -rf ../phishguard_server/web/app
-        cd ../phishguard_flutter
+        cd ../phishguard_app
         set -- web --base-href / --output ../phishguard_server/web/app
         flutter build "$@" || { flutter clean && flutter build "$@"; }
 
@@ -63,7 +63,7 @@ serverpod:
   #     FLAVOR=production
   flutter_apps:
     phishguard:
-      path: ../phishguard_flutter
+      path: ../phishguard_app
       displayName: "Phishguard app"
       auto_launch: true
       target: lib/driver.dart
