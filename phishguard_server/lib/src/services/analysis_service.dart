@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:serverpod/serverpod.dart';
+
 import '../generated/protocol.dart';
 
 class AnalysisService {
@@ -10,8 +12,13 @@ class AnalysisService {
     try {
       final baseUrl = session.passwords['analysisUrl'];
       // final apiKey = session.passwords['analysisKey'];
+
       if (baseUrl == null) {
-        await _sendToReview(session, report, 'Analysis service is not configured');
+        await _sendToReview(
+          session,
+          report,
+          'Analysis service is not configured',
+        );
         return;
       }
 
@@ -32,7 +39,10 @@ class AnalysisService {
 
       if (res.statusCode != 200) {
         await _sendToReview(
-            session, report, 'Analysis service returned ${res.statusCode}');
+          session,
+          report,
+          'Analysis service returned ${res.statusCode}',
+        );
         return;
       }
 
@@ -48,8 +58,10 @@ class AnalysisService {
 
       // Save the extracted links, numbers, UPI IDs and emails
       final entities = (data['entities'] as List?) ?? [];
+
       for (final e in entities) {
         final m = e as Map<String, dynamic>;
+
         await ExtractedEntity.db.insertRow(
           session,
           ExtractedEntity(
@@ -92,7 +104,11 @@ class AnalysisService {
         await _updateTrending(session, scamType, report.rawMessage);
       }
     } catch (e, st) {
-      session.log('Analysis failed: $e', level: LogLevel.error, stackTrace: st);
+      session.log(
+        'Analysis failed: $e',
+        level: LogLevel.error,
+        stackTrace: st,
+      );
       await _sendToReview(session, report, 'Analysis failed or timed out');
     }
   }
@@ -112,7 +128,10 @@ class AnalysisService {
 
   // Any failure ends up here: the user sees "Under Review", never a crash
   static Future<void> _sendToReview(
-      Session session, ScamReport report, String reason) async {
+    Session session,
+    ScamReport report,
+    String reason,
+  ) async {
     await ScamReport.db.updateRow(
       session,
       report.copyWith(
@@ -123,6 +142,7 @@ class AnalysisService {
         errorMessage: reason,
       ),
     );
+
     await ReviewQueueItem.db.insertRow(
       session,
       ReviewQueueItem(
@@ -135,10 +155,17 @@ class AnalysisService {
   }
 
   static Future<void> _updateTrending(
-      Session session, String category, String text) async {
-    final existing = await TrendingScam.db
-        .findFirstRow(session, where: (t) => t.category.equals(category));
+    Session session,
+    String category,
+    String text,
+  ) async {
+    final existing = await TrendingScam.db.findFirstRow(
+      session,
+      where: (t) => t.category.equals(category),
+    );
+
     final sample = text.length > 200 ? text.substring(0, 200) : text;
+
     if (existing == null) {
       await TrendingScam.db.insertRow(
         session,

@@ -1,10 +1,15 @@
+
 import 'package:serverpod/serverpod.dart';
 import '../generated/protocol.dart';
 import '../services/analysis_service.dart';
 
 class ScamEndpoint extends Endpoint {
   /// Saves the message, analyzes it, and returns the finished report.
-  Future<ScamReport> analyze(Session session, String message, String? sender) async {
+  Future<ScamReport> analyze(
+    Session session,
+    String message,
+    String? sender,
+  ) async {
     if (message.trim().isEmpty || message.length > 10000) {
       throw ArgumentError('Message must be between 1 and 10000 characters');
     }
@@ -45,7 +50,7 @@ class ScamEndpoint extends Endpoint {
   Future<List<ScamReport>> history(Session session) {
     return ScamReport.db.find(
       session,
-            orderBy: (t) => t.createdAt.desc(),
+      orderBy: (t) => t.createdAt.desc(),
       limit: 20,
     );
   }
@@ -53,7 +58,7 @@ class ScamEndpoint extends Endpoint {
   Future<List<TrendingScam>> trending(Session session) {
     return TrendingScam.db.find(
       session,
-           orderBy: (t) => t.reportCount.desc(),
+      orderBy: (t) => t.reportCount.desc(),
       limit: 10,
     );
   }
