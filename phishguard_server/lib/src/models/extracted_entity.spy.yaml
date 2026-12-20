@@ -1,0 +1,7 @@
+class: ExtractedEntity
+table: extracted_entity
+fields:
+  reportId: int, relation(parent=scam_report, onDelete=Cascade)
+  type: String
+  value: String
+  intel: String?

@@ -1,0 +1,26 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+review:
+  - reviewQueue:
+  - resolveReview:
+scam:
+  - analyze:
+  - getReport:
+  - getEntities:
+  - history:
+  - trending:
+greeting:
+  - hello:

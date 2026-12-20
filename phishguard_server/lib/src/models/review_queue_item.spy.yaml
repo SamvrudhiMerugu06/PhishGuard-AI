@@ -1,0 +1,9 @@
+class: ReviewQueueItem
+table: review_queue_item
+fields:
+  reportId: int, relation(parent=scam_report, onDelete=Cascade)
+  reason: String
+  resolved: bool
+  finalVerdict: Verdict?
+  reviewerNote: String?
+  createdAt: DateTime
