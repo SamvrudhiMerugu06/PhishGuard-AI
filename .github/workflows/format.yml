@@ -2,7 +2,7 @@ name: Format
 
 on:
   push:
-    branches: [main, integration]
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -20,15 +20,6 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Format Dart files
+      - name: Check formatting
         working-directory: phishguard_server
-        run: dart format .
-
-      - name: Upload formatted files
-        uses: actions/upload-artifact@v4
-        with:
-          name: formatted-dart-files
-          path: |
-            phishguard_server/lib/src/endpoints/review_endpoint.dart
-            phishguard_server/lib/src/endpoints/scam_endpoint.dart
-            phishguard_server/lib/src/services/analysis_service.dart
+        run: dart format --set-exit-if-changed .
